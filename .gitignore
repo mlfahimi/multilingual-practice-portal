@@ -1,0 +1,17 @@
+node_modules/
+dist/
+public/content/
+public/content-html/
+.env*
+*.log
+*.sqlite*
+*.db
+*.pem
+*.key
+.DS_Store
+config.php
+notification-settings.php
+*.zip
+*.pdf
+*private/
+MEDICAL-REVIEW-DE.md

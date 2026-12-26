@@ -1,0 +1,16 @@
+/* A single viewport-sized GPU surface replaces live full-image SVG filters. */
+.motion-background{z-index:-1}
+.living-anatomy{position:absolute;inset:0;pointer-events:none}
+.atlas-position{position:absolute;width:124vw;max-width:none;left:50%;top:0;transform:translate3d(-50%,var(--atlas-y,100px),0);aspect-ratio:1/3;--atlas-opacity:.5;--atlas-texture-filter:saturate(1.12) contrast(.61)}
+[data-theme=dark] .atlas-position{--atlas-opacity:.48;--atlas-texture-filter:saturate(1.18) contrast(.62) brightness(1.17)}
+.atlas-plate{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:contain;filter:var(--atlas-texture-filter);opacity:var(--atlas-opacity);user-select:none}
+.atlas-canvas{position:absolute;inset:0;width:100%;height:100%;visibility:hidden}
+[data-renderer=gpu] .atlas-canvas{visibility:visible}
+[data-renderer=gpu] .atlas-position{visibility:hidden}
+.reading-shade{background:linear-gradient(90deg,transparent 0%,transparent 8%,var(--bg) 19%,var(--bg) 81%,transparent 95%,transparent 100%);opacity:.42}
+.ambient-haze{opacity:.45;background:radial-gradient(ellipse at 12% 45%,#c9a55020,transparent 48%),radial-gradient(ellipse at 88% 60%,#649a7d28,transparent 48%)}
+@media(min-width:1900px){.atlas-position{--atlas-opacity:.54}[data-theme=dark] .atlas-position{--atlas-opacity:.52}.reading-shade{opacity:.45}}
+@media(max-width:900px){.atlas-position{width:150vw;--atlas-opacity:.41}[data-theme=dark] .atlas-position{--atlas-opacity:.41}.reading-shade{opacity:.6}}
+@media(max-width:650px){.atlas-position{width:220vw;--atlas-opacity:.37}[data-theme=dark] .atlas-position{--atlas-opacity:.37}.reading-shade{opacity:.62;background:linear-gradient(90deg,var(--bg) 0%,transparent 16%,var(--bg) 42%,var(--bg) 61%,transparent 85%,var(--bg) 100%)}}
+@media(prefers-reduced-motion:reduce){.atlas-position{transform:translate3d(-50%,var(--atlas-y,100px),0)!important}}
+@media print{.living-anatomy{display:none}}

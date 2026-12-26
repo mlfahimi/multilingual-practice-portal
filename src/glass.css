@@ -1,0 +1,41 @@
+/* Translucency belongs to the surface fill, never to text, logos or photos. */
+:root{--glass-tint:#edf2e7;--glass-ink:#173c36;--glass-muted:#3d584d;--glass-line:#40625038}
+:root[data-theme=dark]{--glass-tint:#173c32;--glass-ink:#f1f3e8;--glass-muted:#c3d5c7;--glass-line:#d5e2cd33}
+.header{background:color-mix(in srgb,var(--bg) 68%,transparent);backdrop-filter:none}
+.quick-info,.services,.visit{background:color-mix(in srgb,var(--glass-tint) 54%,transparent);color:var(--glass-ink);border:1px solid var(--glass-line)}
+.quick-info{background:color-mix(in srgb,var(--glass-tint) 56%,transparent)}
+.quick-info small{color:var(--glass-muted)}.quick-info>a>svg{color:var(--blue)}.quick-info>a{border-color:var(--glass-line)}
+.services{--ink:var(--glass-ink);--muted:var(--glass-muted);--blue:var(--glass-ink);--line:var(--glass-line);--surface:var(--glass-tint)}
+.services .eyebrow,.services .service-index{color:var(--blue)}
+.services .service-subtitle,.services .small-note,.services .service-tags,.services .service-body p{color:var(--glass-muted)}
+.services .service-art>p{color:var(--glass-ink)}
+/* Keep the service disclosure surface and controls light in the light theme. */
+:root:not([data-theme=dark]) .services .service::before {
+  background: var(--glass-tint);
+}
+:root:not([data-theme=dark]) .services .service .plus {
+  background: var(--glass-tint);
+  border-color: var(--glass-line);
+  color: var(--glass-ink);
+}
+:root:not([data-theme=dark]) .services .service[open] .plus,
+:root:not([data-theme=dark]) .services .service summary:hover .plus {
+  background: var(--accent);
+  color: var(--accent-ink);
+  border-color: var(--accent);
+}
+.practice-section{background:color-mix(in srgb,var(--soft) 50%,transparent);border:1px solid var(--glass-line)}
+.motion-on .story-stage{background:color-mix(in srgb,var(--glass-tint) 12%,transparent);color:var(--glass-ink);border-color:var(--glass-line);box-shadow:0 25px 65px -42px #102b3940}
+.motion-on .story-step h3{color:var(--glass-ink)}.motion-on .story-step h4,.motion-on .story-step .story-number{color:var(--blue)}.motion-on .story-step>p{color:var(--glass-muted)}
+.visit .eyebrow{color:var(--blue)}.visit p,.contact-meta small{color:var(--glass-muted)}.visit .small-note{color:var(--glass-muted)}
+.hours-card{background:color-mix(in srgb,var(--surface) 14%,transparent)!important;color:var(--glass-ink)!important;border-color:var(--glass-line);box-shadow:0 18px 45px #0001}
+.hours-card dl>div{border-color:var(--glass-line)!important}.hours-card .acute{background:color-mix(in srgb,var(--surface) 15%,transparent)!important}.hours-card .small-note{color:var(--glass-muted)!important}
+.floating-note,.medical-article{background:color-mix(in srgb,var(--surface) 58%,transparent);backdrop-filter:none}
+.about-float{background:color-mix(in srgb,var(--accent) 60%,transparent)}
+.map-area{background:color-mix(in srgb,var(--soft) 50%,transparent)}.map-placeholder{background-color:transparent}
+.map-placeholder>svg,.map-placeholder>strong,.map-placeholder p{background:transparent;box-shadow:none}
+.language-options{background:color-mix(in srgb,var(--surface) 82%,transparent);backdrop-filter:none}
+.review-notice,.storage-warning{background:color-mix(in srgb,var(--soft) 60%,transparent)}
+.privacy-dialog,.lightbox{background:color-mix(in srgb,var(--surface) 88%,transparent)}
+.quick-info,.services,.practice-section,.visit,.hours-card,.medical-article,.about-float,.map-area{backdrop-filter:none}
+@media print{.quick-info,.services,.practice-section,.visit,.hours-card,.medical-article{background:white!important;color:black!important}}
